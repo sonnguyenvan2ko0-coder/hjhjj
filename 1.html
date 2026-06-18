@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Wine & Coffee - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1512; /* Màu nền tối sang trọng */
+            color: #e5d9d0;
+            line-height: 1.6;
+        }
+
+        /* Header / Banner */
+        header {
+            background: linear-gradient(rgba(26, 21, 18, 0.7), rgba(26, 21, 18, 0.9)), 
+                        url('https://images.unsplash.com/photo-1510972527409-cac236c51112?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px 80px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: #d4af37; /* Màu vàng gold */
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        /* Bộ lọc Menu (Tabs) */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 20px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: #d4af37;
+            color: #1a1512;
+        }
+
+        /* Khu vực chính */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        /* Danh mục */
+        .menu-section {
+            margin-bottom: 5px;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: #d4af37;
+            border-bottom: 1px dashed #4a3b32;
+            padding-bottom: 10px;
+            margin: 40px 0 20px;
+        }
+
+        /* Danh sách món kiểu cổ điển */
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px 50px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #722f37; /* Màu đỏ rượu vang */
+        }
+
+        .item-details {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #a89a90;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d4af37;
+            white-space: nowrap;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #110e0c;
+            border-top: 1px solid #2d241e;
+            font-size: 0.9rem;
+            color: #8a7a70;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner -->
+    <header>
+        <h1>AROMA</h1>
+        <p>Wine · Coffee · Thư giãn & Trải nghiệm</p>
+    </header>
+
+    <!-- Bộ lọc nhanh -->
+    <div class="menu-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all')">Tất Cả</button>
+        <button class="tab-btn" onclick="filterMenu('coffee')">Cà Phê & Trà</button>
+        <button class="tab-btn" onclick="filterMenu('wine')">Rượu Vang & Đồ Nhắm</button>
+    </div>
+
+    <!-- Nội dung Menu -->
+    <div class="container">
+
+        <!-- KHU VỰC ĐỒ UỐNG -->
+        <div class="menu-section" data-category="coffee">
+            <h2 class="category-title">Coffee & Tea</h2>
+            <div class="menu-list">
+                
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Aroma Signature Coffee</div>
+                        <div class="item-desc">Cà phê đậm đà kết hợp lớp kem béo ngậy công thức độc quyền.</div>
+                    </div>
+                    <div class="item-price">65.000đ</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Bạc Xỉu Cốt Dừa</div>
+                        <div class="item-desc">Sự hòa quyện hoàn hảo giữa cà phê, sữa đặc và cốt dừa thơm bùi.</div>
+                    </div>
+                    <div class="item-price">55.000đ</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Trà Đào Cam Sả Oolong</div>
+                        <div class="item-desc">Vị trà thanh mát, hương sả nhẹ nhàng kết hợp đào miếng giòn ngọt.</div>
+                    </div>
+                    <div class="item-price">59.000đ</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- KHU VỰC RƯỢU VANG & ĐỒ ĂN KÈM -->
+        <div class="menu-section" data-category="wine">
+            <h2 class="category-title">Wine & Cold Cuts</h2>
+            <div class="menu-list">
+                
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Vang Đỏ Chile (Theo Ly)</div>
+                        <div class="item-desc">Hương vị trái cây chín mọng, hậu vị chát nhẹ mượt mà.</div>
+                    </div>
+                    <div class="item-price">150.000đ</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Tháp Phô Mai & Thịt Nguội</div>
+                        <div class="item-desc">Gồm các loại phô mai cao cấp, thịt heo muối bùi ngậy, oliu và các loại hạt.</div>
+                    </div>
+                    <div class="item-price">320.000đ</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-details">
+                        <div class="item-title">Bò Khô Giã Tay Tây Bắc</div>
+                        <div class="item-desc">Thịt bò tẩm ướp mắc khén, hạt dổi thơm nồng, chuẩn vị Tây Bắc.</div>
+                    </div>
+                    <div class="item-price">120.000đ</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>© 2026 Aroma Wine & Coffee. All Rights Reserved.</p>
+        <p>Vị trí của chúng tôi trên <a href="https://maps.app.goo.gl/DTJixwFFCYKC4MKZ6" target="_blank">Google Maps</a></p>
+    </footer>
+
+    <!-- Script xử lý bộ lọc tab -->
+    <script>
+        function filterMenu(category) {
+            // Đổi trạng thái active của nút
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Ẩn/Hiện danh mục
+            const sections = document.querySelectorAll('.menu-section');
+            sections.forEach(section => {
+                if (category === 'all' || section.getAttribute('data-category') === category) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
